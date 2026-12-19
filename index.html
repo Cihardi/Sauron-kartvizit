@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Doğan Murat Çetin — Dijital Kartvizit</title>
+  <title>Cihat Pehlivan — Dijital Kartvizit</title>
   <style>
     :root {
       --bg: #2a335c;
@@ -71,13 +71,13 @@
     <img class="avatar" src="https://via.placeholder.com/220" alt="Profil" />
 
     <div class="icons">
-      <a href="mailto:ornek@mail.com" aria-label="E-posta">✉</a>
-      <a href="https://wa.me/905000000000" aria-label="WhatsApp">💬</a>
-      <a href="https://instagram.com/kullaniciadi" aria-label="Instagram">◎</a>
-      <a href="https://x.com/kullaniciadi" aria-label="X">𝕏</a>
+      <a href="tel:+905050757923" aria-label="Ara">📞</a>
+      <a href="https://wa.me/905050757923" aria-label="WhatsApp">💬</a>
+      <a href="https://www.instagram.com/cihardii?avpt=MXE5azNhMGhrcmdybg==" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+      <a href="https://maps.app.goo.gl/VsU9Xz6udZf9bz648" target="_blank" rel="noopener" aria-label="Google Haritalar">📍</a>
     </div>
 
-    <h1>Doğan Murat Çetin</h1>
+    <h1>Cihat Pehlivan</h1>
 
     <div class="stack">
       <button class="btn" type="button" onclick="downloadVcf()">Rehbere Ekle</button>
@@ -87,18 +87,23 @@
         Sahibinden İlanlarım
       </a>
 
-      <a class="btn" href="https://maps.google.com/?q=Ankara" target="_blank" rel="noopener">
+      <a class="btn" href="https://maps.app.goo.gl/VsU9Xz6udZf9bz648" target="_blank" rel="noopener">
         📍 Bizi Bulun
       </a>
 
-      <a class="btn" href="https://g.page/r/DEGISTIR/review" target="_blank" rel="noopener">
+      <a class="btn" href="https://maps.app.goo.gl/VsU9Xz6udZf9bz648" target="_blank" rel="noopener">
         ⭐ Google'da Puan Ver
       </a>
 
+      <a class="btn" href="https://www.instagram.com/cihardii?avpt=MXE5azNhMGhrcmdybg==" target="_blank" rel="noopener">
+        Instagram'da Takip Et
+      </a>
+
       <div class="iban-box">
-        <div>IBAN — Alıcı Adı (Banka)</div>
-        <div class="iban-val" id="ibanText">TR00 0000 0000 0000 0000 0000 00</div>
-        <button class="btn" type="button" onclick="copyIban()">IBAN Kopyala</button>
+        <div>IBAN Bilgilerim</div>
+        <div class="iban-val" id="ibanText">https://telegra.ph/IBAN-12-19-2</div>
+        <a class="btn" href="https://telegra.ph/IBAN-12-19-2" target="_blank" rel="noopener" style="margin-bottom:8px;">IBAN Sayfasını Aç</a>
+        <button class="btn" type="button" onclick="copyIban()">IBAN Linkini Kopyala</button>
       </div>
     </div>
   </main>
@@ -115,23 +120,23 @@
     function copyIban() {
       const val = document.getElementById('ibanText').textContent.trim();
       navigator.clipboard?.writeText(val);
-      showToast('IBAN kopyalandı');
+      showToast('IBAN bilgisi kopyalandı');
     }
     function downloadVcf() {
       const vcf = [
         'BEGIN:VCARD',
         'VERSION:3.0',
-        'N:Çetin;Doğan Murat;;;',
-        'FN:Doğan Murat Çetin',
-        'TEL;TYPE=CELL:+905000000000',
-        'EMAIL:ornek@mail.com',
+        'N:Pehlivan;Cihat;;;',
+        'FN:Cihat Pehlivan',
+        'TEL;TYPE=CELL:+905050757923',
+        'URL:https://www.instagram.com/cihardii?avpt=MXE5azNhMGhrcmdybg==',
         'END:VCARD'
       ].join('\n');
       const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'iletisim.vcf';
+      a.download = 'cihat-pehlivan.vcf';
       a.click();
       URL.revokeObjectURL(url);
     }
