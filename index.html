@@ -30,12 +30,12 @@
       margin: 0 auto 14px; display: block; background: #1c223d;
     }
     .icons {
-      display: flex; justify-content: center; gap: 22px; margin-bottom: 14px;
+      display: flex; justify-content: center; gap: 16px; margin-bottom: 16px;
     }
     .icons a {
-      color: #fff; text-decoration: none; font-size: 20px;
-      width: 38px; height: 38px; border-radius: 10px;
-      display: grid; place-items: center; background: rgba(255,255,255,.1);
+      color: #fff; text-decoration: none;
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; background: rgba(255,255,255,.12);
     }
     h1 { font-size: 24px; font-weight: 700; margin-bottom: 18px; letter-spacing: .2px; }
     .stack { display: flex; flex-direction: column; gap: 12px; }
@@ -46,11 +46,16 @@
       font-size: 16px; font-weight: 600; border: 0; cursor: pointer;
       box-shadow: 0 6px 18px rgba(0,0,0,.18);
     }
+    .ico { width: 22px; height: 22px; flex: 0 0 22px; display: block; }
     .iban-box {
       margin-top: 6px; background: rgba(255,255,255,.12);
-      border-radius: 10px; padding: 12px; font-size: 13px; color: var(--muted);
+      border-radius: 10px; padding: 14px 12px; font-size: 13px; color: var(--muted);
     }
-    .iban-val { color: #fff; font-weight: 600; margin: 6px 0 10px; word-break: break-all; }
+    .iban-head {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-weight: 600; color: #fff;
+    }
+    .iban-val { color: #fff; font-weight: 600; margin: 8px 0 10px; word-break: break-all; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #111; color: #fff; padding: 10px 16px; border-radius: 8px;
@@ -64,65 +69,12 @@
     <img class="avatar" src="./avatar.jpg" alt="Sauron Dijital Reklamcılık" />
 
     <div class="icons">
-      <a href="tel:+905050757923" aria-label="Ara">📞</a>
-      <a href="https://wa.me/905050757923" aria-label="WhatsApp">💬</a>
-      <a href="https://www.instagram.com/cihardii?avpt=MXE5azNhMGhrcmdybg==" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-      <a href="https://maps.app.goo.gl/VsU9Xz6udZf9bz648" target="_blank" rel="noopener" aria-label="Google Haritalar">📍</a>
-    </div>
-
-    <h1>Cihat Pehlivan</h1>
-
-    <div class="stack">
-      <button class="btn" type="button" onclick="downloadVcf()">Rehbere Ekle</button>
-
-      <a class="btn" href="https://maps.app.goo.gl/VsU9Xz6udZf9bz648" target="_blank" rel="noopener">
-        ⭐ Google'da Puan Ver
+      <a href="tel:+905050757923" aria-label="Ara">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
       </a>
 
-      <a class="btn" href="https://www.instagram.com/cihardii?avpt=MXE5azNhMGhrcmdybg==" target="_blank" rel="noopener">
-        Instagram'da Takip Et
-      </a>
-
-      <div class="iban-box">
-        <div>IBAN Bilgilerim</div>
-        <div class="iban-val" id="ibanText">TR81 0004 6003 5688 8000 2326 94</div>
-        <button class="btn" type="button" onclick="copyIban()">IBAN Kopyala</button>
-      </div>
-    </div>
-  </main>
-
-  <div class="toast" id="toast">Kopyalandı</div>
-
-  <script>
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 1800);
-    }
-    function copyIban() {
-      const val = document.getElementById('ibanText').textContent.trim();
-      navigator.clipboard?.writeText(val);
-      showToast('IBAN kopyalandı');
-    }
-    function downloadVcf() {
-      const vcf = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:Pehlivan;Cihat;;;',
-        'FN:Cihat Pehlivan',
-        'TEL;TYPE=CELL:+905050757923',
-        'URL:https://www.instagram.com/cihardii?avpt=MXE5azNhMGhrcmdybg==',
-        'END:VCARD'
-      ].join('\n');
-      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'cihat-pehlivan.vcf';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-  </script>
-</body>
-</html>
+      <a href="https://wa.me/905050757923" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.8 9.8 0 0 1 2.89 6.98c0 5.44-4.43 9.8
