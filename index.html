@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doğan Murat Çetin — Dijital Kartvizit</title>
+  <style>
+    :root {
+      --bg: #2a335c;
+      --card: #f4f5f7;
+      --text: #141824;
+      --muted: #cbd2e6;
+      --accent: #d4c84a;
+      --btn: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3b4980 0%, var(--bg) 65%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 40px;
+    }
+    .wrap { width: 100%; max-width: 420px; text-align: center; }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%;
+      object-fit: cover; border: 3px solid rgba(255,255,255,.85);
+      margin: 0 auto 14px; display: block; background: #1c223d;
+    }
+    .icons {
+      display: flex; justify-content: center; gap: 22px; margin-bottom: 14px;
+    }
+    .icons a {
+      color: #fff; text-decoration: none; font-size: 20px;
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center; background: rgba(255,255,255,.1);
+    }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 18px; letter-spacing: .2px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; min-height: 56px; padding: 12px 16px; border-radius: 10px;
+      background: var(--btn); color: var(--text); text-decoration: none;
+      font-size: 16px; font-weight: 600; border: 0; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    }
+    .btn.accent { background: var(--accent); color: #16180c; }
+    .badge {
+      width: 32px; height: 32px; border-radius: 6px; background: #141824;
+      color: #f5d020; font-weight: 800; display: grid; place-items: center;
+      flex: 0 0 32px;
+    }
+    .iban-box {
+      margin-top: 6px; background: rgba(255,255,255,.12);
+      border-radius: 10px; padding: 12px; font-size: 13px; color: var(--muted);
+    }
+    .iban-val { color: #fff; font-weight: 600; margin: 6px 0 8px; word-break: break-all; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #111; color: #fff; padding: 10px 16px; border-radius: 8px;
+      font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Logo veya fotoğraf linkini buraya koy -->
+    <img class="avatar" src="https://via.placeholder.com/220" alt="Profil" />
+
+    <div class="icons">
+      <a href="mailto:ornek@mail.com" aria-label="E-posta">✉</a>
+      <a href="https://wa.me/905000000000" aria-label="WhatsApp">💬</a>
+      <a href="https://instagram.com/kullaniciadi" aria-label="Instagram">◎</a>
+      <a href="https://x.com/kullaniciadi" aria-label="X">𝕏</a>
+    </div>
+
+    <h1>Doğan Murat Çetin</h1>
+
+    <div class="stack">
+      <button class="btn" type="button" onclick="downloadVcf()">Rehbere Ekle</button>
+
+      <a class="btn accent" href="https://www.sahibinden.com/" target="_blank" rel="noopener">
+        <span class="badge">S</span>
+        Sahibinden İlanlarım
+      </a>
+
+      <a class="btn" href="https://maps.google.com/?q=Ankara" target="_blank" rel="noopener">
+        📍 Bizi Bulun
+      </a>
+
+      <a class="btn" href="https://g.page/r/DEGISTIR/review" target="_blank" rel="noopener">
+        ⭐ Google'da Puan Ver
+      </a>
+
+      <div class="iban-box">
+        <div>IBAN — Alıcı Adı (Banka)</div>
+        <div class="iban-val" id="ibanText">TR00 0000 0000 0000 0000 0000 00</div>
+        <button class="btn" type="button" onclick="copyIban()">IBAN Kopyala</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Kopyalandı</div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function copyIban() {
+      const val = document.getElementById('ibanText').textContent.trim();
+      navigator.clipboard?.writeText(val);
+      showToast('IBAN kopyalandı');
+    }
+    function downloadVcf() {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Çetin;Doğan Murat;;;',
+        'FN:Doğan Murat Çetin',
+        'TEL;TYPE=CELL:+905000000000',
+        'EMAIL:ornek@mail.com',
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'iletisim.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
