@@ -55,11 +55,22 @@
     .t-ig { background: #E1306C; color: #fff; }
     .t-fb { background: #1877F2; color: #fff; }
     .t-vc { background: #141824; color: #fff; }
+    .t-cr { background: #16a34a; color: #fff; }
     .iban-box {
       margin-top: 6px; background: rgba(255,255,255,.12);
       border-radius: 10px; padding: 14px 12px; font-size: 13px; color: var(--muted);
     }
     .iban-val { color: #fff; font-weight: 700; margin: 8px 0 10px; word-break: break-all; }
+    .crypto-panel {
+      display: none;
+      margin-top: 10px;
+      background: rgba(20, 24, 36, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .crypto-panel.open { display: block; }
+    .crypto-net { font-size: 12px; color: var(--muted); font-weight: 600; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #111; color: #fff; padding: 10px 16px; border-radius: 8px;
@@ -113,6 +124,18 @@
         <div class="iban-val" id="ibanText">TR81 0004 6003 5688 8000 2326 94</div>
         <button class="btn" type="button" onclick="copyIban()">IBAN Kopyala</button>
       </div>
+
+      <div class="iban-box">
+        <button class="btn" type="button" onclick="toggleCrypto()">
+          <span class="tag t-cr">$</span>
+          Kripto ile ödeme yap
+        </button>
+        <div class="crypto-panel" id="cryptoPanel">
+          <div class="crypto-net">Ağ: TRX (TRC20)</div>
+          <div class="iban-val" id="trxText">TLmiJHAT18nZoFJoTawCXZLhnMdSKtjcKe</div>
+          <button class="btn" type="button" onclick="copyTrx()">TRC20 Adresini Kopyala</button>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -131,6 +154,16 @@
         navigator.clipboard.writeText(val).catch(() => {});
       }
       showToast('IBAN kopyalandı');
+    }
+    function toggleCrypto() {
+      document.getElementById('cryptoPanel').classList.toggle('open');
+    }
+    function copyTrx() {
+      const val = document.getElementById('trxText').textContent.trim();
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      showToast('TRC20 adresi kopyalandı');
     }
     function downloadVcf() {
       const vcf = [
